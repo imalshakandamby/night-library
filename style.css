@@ -1,0 +1,339 @@
+/* Cozy Bookshelf */
+:root {
+  --wall: #45503f;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  /* same green as the wallpaper, shown for a split second before the scene draws */
+  background: var(--wall);
+  font-family: "IM Fell English SC", Georgia, serif;
+}
+/* The scene fills the whole window. script.js widens the wallpaper to the
+   screen's shape, and the shelves stay centred and scale with the window height. */
+.shelf-wrap {
+  position: fixed;
+  inset: 0;
+}
+.scene {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.spine-title {
+  font-family: "IM Fell English SC", Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+}
+
+/* every animated svg part rotates/scales in its own user space */
+.scene g, .scene path, .scene rect, .scene circle, .scene ellipse { transform-box: view-box; }
+
+/* ============ 1. Plant: gentle sway on hover ============ */
+#pothos, #vine { cursor: pointer; }
+.scene:has(#pothos:hover, #vine:hover) .leaf-sway {
+  animation: leafSway 2.6s ease-in-out infinite;
+}
+.scene:has(#pothos:hover, #vine:hover) .vine-strand {
+  animation: vineSway 3.4s ease-in-out infinite;
+}
+.scene:has(#pothos:hover, #vine:hover) .vine-strand.v2 { animation-duration: 3s; animation-delay: -.8s; }
+.scene:has(#pothos:hover, #vine:hover) .vine-strand.v3 { animation-duration: 2.7s; animation-delay: -1.5s; }
+@keyframes leafSway {
+  0%, 100% { transform: rotate(0deg); }
+  30%      { transform: rotate(5deg); }
+  70%      { transform: rotate(-4deg); }
+}
+@keyframes vineSway {
+  0%, 100% { transform: rotate(0deg); }
+  35%      { transform: rotate(2.4deg); }
+  70%      { transform: rotate(-1.8deg); }
+}
+
+/* ============ 2. Hourglass: 2 minute cycle, then flips ============ */
+/* 120s of sand flow + 2s flip = 122s loop. 120/122 = 98.36% */
+.hg-top-level  { animation: hgTop 122s linear infinite; }
+.hg-bot-level  { animation: hgBot 122s linear infinite; }
+.hg-mound      { animation: hgMound 122s linear infinite; }
+.sand-stream   { animation: hgGrains .35s linear infinite; }
+.hg-stream-wrap { animation: hgStream 122s linear infinite; }
+.hg-body       { animation: hgFlip 122s ease-in-out infinite; }
+@keyframes hgTop   { 0% { transform: translateY(0); }  98.36%, 100% { transform: translateY(26px); } }
+@keyframes hgBot   { 0% { transform: translateY(0); }  98.36%, 100% { transform: translateY(-20px); } }
+@keyframes hgMound { 0% { transform: translateY(0); }  98.36%, 100% { transform: translateY(-20px); } }
+@keyframes hgGrains { to { stroke-dashoffset: -9; } }
+@keyframes hgStream { 0%, 97.6% { opacity: 1; } 98.1%, 100% { opacity: 0; } }
+@keyframes hgFlip {
+  0%, 98.36% { transform: translateY(0) rotate(0deg); }
+  99.2%      { transform: translateY(-26px) rotate(90deg); }
+  100%       { transform: translateY(0) rotate(180deg); }
+}
+
+/* ============ 3. Cactus: click to bloom (max 3) ============ */
+#cactus { cursor: pointer; outline: none; }
+.new-flower { transform: scale(0) rotate(-60deg); opacity: 0; }
+.bloom-slot.bloomed .new-flower { animation: bloom .9s cubic-bezier(.2,1.4,.4,1) forwards; }
+.bloom-slot.bloomed .bud { animation: budHide .3s ease forwards; }
+@keyframes bloom {
+  0%   { transform: scale(0) rotate(-60deg); opacity: 0; }
+  60%  { transform: scale(1.18) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes budHide { to { transform: scale(0); opacity: 0; } }
+#cactus.wiggle { animation: wiggle .5s ease; transform-origin: 365px 265px; }
+@keyframes wiggle { 25% { transform: rotate(-1.5deg); } 75% { transform: rotate(1.5deg); } }
+
+/* ============ 4. Potion bottles: moving liquid, shine, steam ============ */
+.liquid-wave  { animation: waveA 1.8s linear infinite; }
+.liquid-wave2 { animation: waveB 2.6s linear infinite; }
+.liquid-bob   { animation: bob 3.2s ease-in-out infinite; }
+@keyframes waveA { from { transform: translateX(0); } to { transform: translateX(-12px); } }
+@keyframes waveB { from { transform: translateX(-12px); } to { transform: translateX(0); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+.bubble { animation: bubble 3.6s ease-in infinite; opacity: 0; }
+@keyframes bubble {
+  0%   { transform: translateY(0); opacity: 0; }
+  15%  { opacity: 1; }
+  80%  { opacity: .9; }
+  100% { transform: translateY(-26px); opacity: 0; }
+}
+.sheen { animation: sheen 7.2s ease-in-out infinite; opacity: 0; }
+@keyframes sheen {
+  0%   { transform: translateX(0); opacity: 0; }
+  2%   { opacity: .55; }
+  14%  { transform: translateX(110px); opacity: .55; }
+  15%, 100% { transform: translateX(110px); opacity: 0; }
+}
+.potion-steam { animation: potionSteam 9.6s ease-out infinite; opacity: 0; }
+@keyframes potionSteam {
+  0%   { transform: translateY(6px) scaleY(.5); opacity: 0; }
+  8%   { opacity: .75; }
+  30%  { transform: translateY(-16px) scaleY(1.1); opacity: 0; }
+  100% { transform: translateY(-16px) scaleY(1.1); opacity: 0; }
+}
+
+/* ============ 5. Flames: every candle burns like the lantern ============ */
+.flame { animation: flickerStrong 1.6s ease-in-out infinite; }
+#candlestick .flame { animation-duration: 1.75s; animation-delay: -.4s; }
+#candle-trio .candle:nth-child(1) .flame { animation-duration: 1.5s; animation-delay: -.9s; }
+#candle-trio .candle:nth-child(2) .flame { animation-duration: 1.85s; animation-delay: -.2s; }
+#candle-trio .candle:nth-child(3) .flame { animation-duration: 1.65s; animation-delay: -1.2s; }
+@keyframes flickerStrong {
+  0%, 100% { transform: scale(1, 1) skewX(0deg) rotate(0deg); }
+  15% { transform: scale(.93, 1.1) skewX(4deg) rotate(2deg); }
+  35% { transform: scale(1.05, .92) skewX(-3deg) rotate(-1deg); }
+  55% { transform: scale(.96, 1.12) skewX(2deg) rotate(1.5deg); }
+  75% { transform: scale(1.04, .95) skewX(-4deg) rotate(-2deg); }
+}
+.glow { animation: glowPulse 1.6s ease-in-out infinite; }
+#candlestick .glow { animation-duration: 1.75s; animation-delay: -.4s; }
+#candle-trio .candle:nth-child(2) .glow { animation-duration: 1.85s; }
+@keyframes glowPulse {
+  0%, 100% { opacity: .6; }
+  25% { opacity: .42; }
+  50% { opacity: .7; }
+  75% { opacity: .48; }
+}
+.light-pool { animation: poolFlicker 1.6s ease-in-out infinite; }
+.light-pool.lp0 { animation-duration: 1.75s; }
+.light-pool.lp1 { animation-duration: 1.85s; animation-delay: -.5s; }
+@keyframes poolFlicker { 0%, 100% { opacity: 1; } 30% { opacity: .72; } 60% { opacity: .95; } 80% { opacity: .78; } }
+
+/* ============ 6. Firefly jar ============ */
+#firefly-jar { cursor: pointer; outline: none; }
+.firefly { animation: ffDrift 6s ease-in-out infinite; }
+.scene.ff-js .firefly { animation: none; }
+@keyframes ffDrift {
+  0%, 100% { transform: translate(0, 0); opacity: 1; }
+  25% { transform: translate(7px, -9px); opacity: .5; }
+  50% { transform: translate(-6px, -3px); opacity: 1; }
+  75% { transform: translate(4px, 8px); opacity: .6; }
+}
+.jar-lid { transition: transform .8s cubic-bezier(.3,1.5,.5,1); }
+#firefly-jar.open .jar-lid { transform: translate(16px, -8px) rotate(16deg); }
+#firefly-jar.open { cursor: default; }
+.jar-glow { transition: opacity 1.5s ease; }
+
+/* ============ 7. Kitten ============ */
+#kitten { cursor: pointer; outline: none; }
+.cat-eye { animation: blink 4.8s infinite; }
+.cat-standing .cat-eye { animation-delay: -2s; }
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(.08); }
+  96% { transform: scaleY(1); }
+}
+.cat-tail  { animation: tailWave 3.2s ease-in-out infinite; }
+.cat-tail2 { animation: tailWave2 2.4s ease-in-out infinite; }
+@keyframes tailWave  { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+@keyframes tailWave2 { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-10deg); } }
+/* stands up every 26s for ~5s, then lies back down */
+.cat-lying    { animation: catLie 26s ease-in-out infinite; }
+.cat-standing { animation: catStand 26s ease-in-out infinite; opacity: 0; }
+@keyframes catLie   { 0%, 70%, 93%, 100% { opacity: 1; } 72%, 91% { opacity: 0; } }
+@keyframes catStand {
+  0%, 70% { opacity: 0; transform: translateY(10px); }
+  72.5%   { opacity: 1; transform: translateY(0); }
+  91%     { opacity: 1; transform: translateY(0); }
+  93%, 100% { opacity: 0; transform: translateY(10px); }
+}
+.cat-head { transition: transform .35s ease-out; }
+.pupil-g { transition: transform .15s ease-out; }
+.cat-bubble { opacity: 0; transform: scale(.4); transition: opacity .25s ease, transform .35s cubic-bezier(.3,1.6,.5,1); pointer-events: none; }
+.cat-bubble.show { opacity: 1; transform: scale(1); }
+.bubble-text { font-family: "IM Fell English SC", Georgia, serif; font-size: 17px; letter-spacing: .5px; }
+
+/* ============ 8. Hanging items swing on hover / click ============ */
+.crystal-charm, .charm, #dreamcatcher, .feather { cursor: pointer; }
+.crystal-charm:hover, .charm:hover, .swing { animation: swing 1.8s ease-out; }
+#dreamcatcher:hover, #dreamcatcher.swing { animation: swingSoft 2.2s ease-out; }
+#dreamcatcher:hover .feather, #dreamcatcher.swing .feather { animation: swing 2s ease-out .15s; }
+@keyframes swing {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(9deg); }
+  35% { transform: rotate(-6deg); }
+  55% { transform: rotate(3.5deg); }
+  75% { transform: rotate(-1.5deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes swingSoft {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(4deg); }
+  35% { transform: rotate(-3deg); }
+  55% { transform: rotate(1.8deg); }
+  75% { transform: rotate(-.8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ============ 9. Crystal globe ============ */
+#crystal-globe { cursor: pointer; outline: none; }
+.globe-swirl  { animation: spin 60s linear infinite; }
+.globe-swirl2 { animation: spinRev 38s linear infinite; }
+.globe-orbit  { animation: spin 24s linear infinite; }
+.globe-orbit2 { animation: spinRev 34s linear infinite; }
+.globe-glow   { animation: globePulse 4s ease-in-out infinite; }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+@keyframes globePulse { 0%, 100% { opacity: .8; } 50% { opacity: 1; } }
+.twinkle { animation: twk 2.6s ease-in-out infinite; }
+.twinkle:nth-of-type(2n) { animation-duration: 3.4s; animation-delay: -1.2s; }
+.twinkle:nth-of-type(3n) { animation-duration: 2.1s; animation-delay: -.6s; }
+@keyframes twk { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.globe-shine { opacity: 0; transform: scale(.6); }
+#crystal-globe.shine .globe-shine { animation: shineBurst 1.6s ease-out; }
+#crystal-globe.shine .globe-glow  { animation: glowBurst 1.6s ease-out; }
+@keyframes shineBurst {
+  0%   { opacity: 0; transform: scale(.6) rotate(0deg); }
+  18%  { opacity: 1; transform: scale(1.05) rotate(8deg); }
+  100% { opacity: 0; transform: scale(1.25) rotate(24deg); }
+}
+@keyframes glowBurst { 0% { opacity: .8; } 20% { opacity: 1; transform: scale(1.35); } 100% { opacity: .8; transform: scale(1); } }
+
+/* ============ 10. Books: lift on hover, title popup ============ */
+.book { cursor: pointer; transition: transform .25s ease; outline: none; }
+.book:hover, .book:focus-visible { transform: translateY(-8px); }
+.book-tip {
+  position: fixed; z-index: 20; pointer-events: none;
+  padding: 7px 14px 8px;
+  background: #f4ead2; color: #3a281c;
+  border: 1.5px solid #a8823a; border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  font: 17px/1.2 "IM Fell English", Georgia, serif;
+  white-space: nowrap;
+}
+.book-tip::before { content: "\2766"; color: #a8823a; margin-right: 8px; }
+
+/* ============ 11. Story reader ============ */
+.reader {
+  position: fixed; inset: 0; z-index: 30;
+  background: rgba(22, 16, 10, .72);
+  backdrop-filter: blur(3px);
+  opacity: 0; transition: opacity .35s ease;
+}
+.reader.open { opacity: 1; }
+.reader-scroll { position: absolute; inset: 0; overflow-y: auto; padding: 48px 24px 72px; }
+.page {
+  position: relative;
+  max-width: 860px; margin: 0 auto;
+  padding: 96px 92px 84px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(170,130,70,.18), transparent 50%),
+    #f5ecd9;
+  color: #3a2a1c;
+  border-radius: 6px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  transform: translateY(40px) scale(.97); transition: transform .45s cubic-bezier(.2,.9,.3,1);
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+.reader.open .page { transform: none; }
+.page::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 6px; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* page border: double rule, flowering corner vines, leaf tufts, centre ornaments */
+.frame { position: absolute; inset: 16px; border: 1.6px solid #b89a6a; border-radius: 4px; pointer-events: none; }
+.frame.inner { inset: 23px; border: 1px solid #d6c29c; border-radius: 2px; }
+.branch { position: absolute; width: 230px; height: 230px; pointer-events: none; }
+.branch.small { width: 150px; height: 150px; }
+.branch svg, .tuft svg, .orn svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.branch.tl { top: 18px; left: 18px; }
+.branch.tr { top: 18px; right: 18px; transform: scaleX(-1); }
+.branch.bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
+.branch.br { bottom: 18px; right: 18px; transform: scale(-1, -1); }
+.tuft { position: absolute; width: 50px; height: 50px; pointer-events: none; }
+.tuft.tl { top: -8px; left: -8px; }
+.tuft.tr { top: -8px; right: -8px; transform: scaleX(-1); }
+.tuft.bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+.tuft.br { bottom: -8px; right: -8px; transform: scale(-1, -1); }
+.orn { position: absolute; left: 50%; width: 160px; transform: translateX(-50%); pointer-events: none; }
+.orn.top { top: 3px; height: 30px; }
+.orn.bottom { bottom: 3px; height: 34px; }
+.page header { text-align: center; margin-bottom: 26px; }
+.page .emblem { display: flex; justify-content: center; margin-bottom: 6px; }
+.page h1 { margin: 0; font-family: "IM Fell English", Georgia, serif; font-weight: 400; color: #2e2014; line-height: 1; }
+.page h1 .t1 { display: block; font-size: clamp(34px, 4vw, 50px); }
+.page h1 .t2 { display: block; font-size: clamp(46px, 5.6vw, 72px); margin-top: 4px; }
+.divider { width: 220px; height: 24px; display: block; margin: 14px auto 0; }
+.sec { display: grid; grid-template-columns: 1fr 1.05fr; gap: 34px; align-items: center; margin: 28px 0; }
+.sec.rev .txt { order: 2; }
+.sec .txt p { margin: 0; font-size: 22px; line-height: 1.55; font-weight: 500; }
+.sec figure { margin: 0; }
+.story-art { width: 100%; height: auto; display: block; }
+q { quotes: none; font-weight: 700; font-family: "IM Fell English", Georgia, serif; font-size: 1.05em; }
+q.g { color: #4e6b3a; }
+q.b { color: #9a5a3c; }
+.sec-divider .divider { margin: 4px auto; }
+.end-heart { text-align: center; color: #c98a7a; font-size: 22px; margin: 18px 0 8px; }
+.moral {
+  margin: 10px auto 28px; max-width: 520px;
+  padding: 14px 20px; border: 1.5px solid #c9a877; border-radius: 10px; background: #efe2c4;
+  font-size: 21px; line-height: 1.45; font-weight: 600; text-align: center;
+}
+.moral strong { color: #9a5a3c; font-family: "IM Fell English", Georgia, serif; text-transform: uppercase; letter-spacing: 1px; margin-right: 6px; }
+.close {
+  position: fixed; top: 18px; right: 22px; z-index: 40;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid #a8823a; background: #f4ead2; color: #5a3d26;
+  font-size: 28px; line-height: 1; cursor: pointer;
+}
+.back {
+  display: block; margin: 0 auto; padding: 12px 26px; min-height: 44px;
+  border: 1.5px solid #a8823a; border-radius: 999px; background: #3a281c; color: #f4ead2;
+  font: 19px "IM Fell English", Georgia, serif; cursor: pointer;
+}
+.close:hover, .back:hover { filter: brightness(1.1); }
+.close:focus-visible, .back:focus-visible { outline: 3px solid #e2c37e; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .page { padding: 84px 36px 64px; }
+  .sec, .sec.rev { grid-template-columns: 1fr; gap: 14px; }
+  .sec.rev .txt { order: 0; }
+  .branch { width: 130px; height: 130px; }
+  .branch.small { width: 90px; height: 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame, .glow, .light-pool, .liquid-wave, .liquid-wave2, .liquid-bob, .bubble, .sheen, .potion-steam, .cat-tail, .cat-tail2, .globe-swirl, .globe-swirl2, .globe-orbit, .globe-orbit2, .twinkle { animation: none !important; }
+}
