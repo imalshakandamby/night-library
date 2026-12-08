@@ -358,8 +358,9 @@
     (spec.props || []).forEach(([n, x, y, s = 1, f]) => { if (PR[n]) fg += at(x, y, s, f, PR[n]()); });
     (spec.c || []).forEach(([n, x, y, s = 1, f]) => {
       if (!CH[n]) return;
-      fg += `<ellipse cx="${x}" cy="${y + 1}" rx="${17 * s}" ry="${3.4 * s}" fill="#1e140c" opacity=".22" filter="url(#bl2${id})"/>`;
-      fg += `<g filter="url(#fur${id})">` + at(x, y, s, f, CH[n]()) + `</g>`;
+      s *= 1.22;                                                  // characters read better a little larger
+      fg += `<ellipse cx="${x}" cy="${y + 1}" rx="${19 * s}" ry="${3.8 * s}" fill="#1e140c" opacity=".26" filter="url(#bl2${id})"/>`;
+      fg += `<g filter="url(#chs${id})">` + at(x, y, s, f, CH[n]()) + `</g>`;
     });
     body += shaded(fg, id, grads);
     // lighting and vintage grading, like the bookshelf
@@ -384,27 +385,17 @@
         <filter id="bl1${id}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".7"/></filter>
         <filter id="bl2${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
         <filter id="bl3${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>
-        <filter id="fur${id}" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="1.3 .5" numOctaves="2" seed="${id % 97}" result="n"/>
-          <feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .13  0 0 0 0 .08  .6 0 0 0 -.25" result="d"/>
-          <feComposite in="d" in2="SourceGraphic" operator="in" result="dd"/>
-          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dd"/></feMerge>
-        </filter>
-        <filter id="wc${id}" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="${id % 89}" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
-          <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${(id + 3) % 89}" result="g"/>
-          <feColorMatrix in="g" type="matrix" values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 -.5 .36" result="grain"/>
+        <filter id="chs${id}" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx=".6" dy="1.4" stdDeviation="1.1" flood-color="#2a1a0c" flood-opacity=".28"/></filter>
+        <filter id="wc${id}" x="-2%" y="-2%" width="104%" height="104%">
+          <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="${id % 89}" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="${(id + 3) % 89}" result="g"/>
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 -.16 .12" result="grain"/>
           <feComposite in="grain" in2="d" operator="in" result="gr"/>
           <feMerge><feMergeNode in="d"/><feMergeNode in="gr"/></feMerge>
         </filter>
-        <filter id="edge${id}" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="${(id + 7) % 83}" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/>
-          <feGaussianBlur stdDeviation="1.2"/>
-        </filter>
-        <radialGradient id="fe${id}" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#fff"/><stop offset=".97" stop-color="#000"/></radialGradient>
-        <mask id="mk${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="220"><g filter="url(#edge${id})"><ellipse cx="160" cy="110" rx="152" ry="102" fill="url(#fe${id})"/></g></mask>
+        <filter id="edge${id}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter>
+        <mask id="mk${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="220"><g filter="url(#edge${id})"><rect x="9" y="9" width="302" height="202" rx="58" fill="#fff"/></g></mask>
         ${Object.values(grads).join('')}
       </defs>
       <g mask="url(#mk${id})"><g filter="url(#wc${id})">${body}</g></g>
