@@ -107,7 +107,7 @@
   ];
   const tileSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TW} ${TH}" width="${TW}" height="${TH}"><defs>${ART_DEFS}</defs>${
     tileSegs.map((c, i) => along(c, tileSpecs[i], -1, i + 1)).join('')}</svg>`;
-  const tileUrl = `url("data:image/svg+xml,${encodeURIComponent(tileSvg)}")`;
+  const tileUrl = `url(data:image/svg+xml,${encodeURIComponent(tileSvg).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
   // top corner (top-left orientation): the vine climbs the left edge, then arcs along the top and thins out
   const cornerSvg = `<svg viewBox="0 0 300 240" aria-hidden="true">
       ${along([[38, 240], [38, 190], [26, 132], [50, 96]], [[.2, 'leaf', 1, 24], [.4, 'leaf', -1, 26], [.55, 'flower', 1, 14], [.7, 'leaf', 1, 22], [.3, 'bud', -1, .9]], 1, 21)}
