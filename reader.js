@@ -79,7 +79,7 @@
   // decorate a cubic stem: specs = [t, kind, side, size, tone]; dir = +1 leaves point along the stem, -1 against it
   function along(curve, specs, dir, seed) {
     const [p0, p1, p2, p3] = curve, R = rng(seed * 311 + 7);
-    const stem = `<g filter="url(#fb-drop)"><path d="M${p0} C${p1} ${p2} ${p3}" fill="none" stroke="${STEM_D}" stroke-width="2.2" stroke-linecap="round"/><path d="M${p0} C${p1} ${p2} ${p3}" fill="none" stroke="${STEM}" stroke-width="1.4" stroke-linecap="round"/><path d="M${p0} C${p1} ${p2} ${p3}" fill="none" stroke="#b8c48f" stroke-width=".4" stroke-linecap="round" stroke-opacity=".7" transform="translate(-.4 -.4)"/></g>`;
+    const stem = `<g><path d="M${p0} C${p1} ${p2} ${p3}" fill="none" stroke="${STEM_D}" stroke-width="2.2" stroke-linecap="round"/><path d="M${p0} C${p1} ${p2} ${p3}" fill="none" stroke="${STEM}" stroke-width="1.4" stroke-linecap="round"/><path d="M${p0} C${p1} ${p2} ${p3}" fill="none" stroke="#b8c48f" stroke-width=".4" stroke-linecap="round" stroke-opacity=".7" transform="translate(-.4 -.4)"/></g>`;
     let under = '', over = '';
     specs.forEach(([t, kind, side, size, tone], i) => {
       const [x, y, a] = cub(p0, p1, p2, p3, t), ar = (a + (dir < 0 ? 180 : 0)) * Math.PI / 180;
@@ -97,7 +97,7 @@
   }
   // seamless vertical strip (vine wanders but starts and ends on x = 38, so tiles join)
   const TW = 80, TH = 600;
-  const tilePts = [[38, 0], [29, 150], [49, 300], [31, 450], [38, 600]];
+  const tilePts = [[38, -6], [29, 150], [49, 300], [31, 450], [38, 606]];
   const tileSegs = tilePts.slice(0, -1).map((p, i) => { const q = tilePts[i + 1]; return [p, [p[0], p[1] + 55], [q[0], q[1] - 55], q]; });
   const tileSpecs = [
     [[.3, 'leaf', -1, 25], [.62, 'leaf', 1, 22], [.5, 'flower', 1, 14], [.12, 'bud', -1, .9], [.86, 'bud', 1, .9]],
