@@ -294,4 +294,32 @@ window.STORIES = {
         scene: { t: "night", p: "home", props: [["bed", 150, 194, 1.4], ["star", 240, 60, .8]], c: [["kitten", 140, 168, 1]] } },
     ],
     moral: "Wonder is more important than knowing everything." },
+
+  "moonflower-mouse": {
+    title: "The Mouse and the Moonflower", emblem: "heart",
+    sections: [
+      { text: `At the edge of the meadow grew a single silver flower that opened only when the moon was full. Little Mouse had waited all summer to see it bloom, but every night she fell asleep too soon.`,
+        scene: { t: "night", p: "meadow", props: [["flowers", 220, 192, 1.3], ["moon", 250, 45, 1]], c: [["mouse", 130, 196, 1.4]] } },
+      { text: `<q class="g">“I will stay awake tonight,”</q> she promised. But her eyes grew heavy, and her whiskers drooped. Just then, a firefly drifted down. <q class="b">“I will keep you company,”</q> it whispered.`,
+        scene: { t: "night", p: "meadow", props: [["fireflies", 170, 130, 1.3], ["moon", 240, 50, .9]], c: [["mouse", 120, 196, 1.3]] } },
+      { text: `They told stories and counted clouds until, at the stroke of midnight, the silver petals unfolded one by one. The whole meadow glowed softly, as if the moon had planted a little piece of herself.`,
+        scene: { t: "night", p: "meadow", props: [["flowers", 200, 190, 1.6], ["fireflies", 130, 110, 1.2], ["star", 270, 40, .8]], c: [["mouse", 120, 196, 1.3]] } },
+      { text: `Little Mouse smiled and curled up beside the flower. She had seen it bloom at last, and she fell asleep with a heart as bright as the moon.`,
+        scene: { t: "night", p: "meadow", props: [["moon", 160, 55, 1.3], ["flowers", 230, 192, 1.3]], c: [["mouse", 140, 196, 1.2]] } },
+    ],
+    moral: "The best things are worth waiting for, especially with a friend beside you." },
+
+  "rain-song-frog": {
+    title: "The Frog Who Sang for the Rain", emblem: "cloudrain",
+    sections: [
+      { text: `It had not rained for many days, and the pond had shrunk to a muddy puddle. Little Frog's lily pad was dry and the reeds were drooping. <q class="g">“If only the clouds knew we were thirsty,”</q> he sighed.`,
+        scene: { t: "day", p: "meadow", props: [["sun", 70, 45, 1], ["puddle", 210, 198, 1]], c: [["frog", 130, 194, 1.4]] } },
+      { text: `So Frog sat on his favourite rock and began to sing, a deep, bubbly song that rolled across the meadow. Bird joined in from the branch above, and soon the whole meadow was humming along.`,
+        scene: { t: "sunset", p: "meadow", props: [["rock", 120, 196, 1.4], ["tree", 260, 190, 1.4]], c: [["frog", 120, 176, 1.2], ["bird", 220, 100, 1.1, true]] } },
+      { text: `High above, a grey cloud heard the music and drifted closer. Plip. Plop. Plip-plop-plop! Fat, happy raindrops fell on the thirsty ground, and Frog leapt for joy.`,
+        scene: { t: "rain", p: "meadow", props: [["raincloud", 160, 55, 1.6], ["umbrella", 240, 190, 1]], c: [["frog", 110, 194, 1.4]] } },
+      { text: `By morning the pond was full again, and a bright rainbow stretched across the sky. Frog hopped onto his lily pad and smiled. <q class="g">“Thank you for listening,”</q> he said.`,
+        scene: { t: "dawn", p: "meadow", props: [["rainbow", 170, 150, 1], ["puddle", 240, 198, 1.3]], c: [["frog", 120, 194, 1.4]] } },
+    ],
+    moral: "Raise your voice with joy, and the world may answer." },
 };
