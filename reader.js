@@ -105,9 +105,7 @@
     [[.2, 'leaf', -1, 26], [.44, 'flower', 1, 15], [.62, 'leaf', -1, 23], [.78, 'bud', -1, 1], [.9, 'leaf', 1, 21]],
     [[.18, 'leaf', 1, 24], [.34, 'flower', -1, 13], [.58, 'leaf', 1, 26], [.72, 'flower', 1, 16], [.9, 'bud', -1, .9]],
   ];
-  const tileSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TW} ${TH}" width="${TW}" height="${TH}"><defs>${ART_DEFS}</defs>${
-    tileSegs.map((c, i) => along(c, tileSpecs[i], -1, i + 1)).join('')}</svg>`;
-  const tileUrl = `url(data:image/svg+xml,${encodeURIComponent(tileSvg).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
+  const tileInner = tileSegs.map((c, i) => along(c, tileSpecs[i], -1, i + 1)).join('');
   // top corner (top-left orientation): the vine climbs the left edge, then arcs along the top and thins out
   const cornerSvg = `<svg viewBox="0 0 300 240" aria-hidden="true">
       ${along([[38, 240], [38, 190], [26, 132], [50, 96]], [[.2, 'leaf', 1, 24], [.4, 'leaf', -1, 26], [.55, 'flower', 1, 14], [.7, 'leaf', 1, 22], [.3, 'bud', -1, .9]], 1, 21)}
@@ -116,8 +114,8 @@
       ${blossom(38, 82, 20, 14, .92)}${blossom(64, 70, 16, 40)}${blossom(52, 56, 12, 70, .85)}
     </svg>`;
   const frameArt = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${ART_DEFS}</defs></svg>
-      <div class="vstrip l" style="background-image:${tileUrl}" aria-hidden="true"></div>
-      <div class="vstrip r" style="background-image:${tileUrl}" aria-hidden="true"></div>
+      <div class="vstrip l" aria-hidden="true"></div>
+      <div class="vstrip r" aria-hidden="true"></div>
       <div class="corner tl" aria-hidden="true">${cornerSvg}</div><div class="corner tr" aria-hidden="true">${cornerSvg}</div>
       <div class="corner bl" aria-hidden="true">${cornerSvg}</div><div class="corner br" aria-hidden="true">${cornerSvg}</div>`;
   const divider = `<svg class="divider" viewBox="0 0 220 24" aria-hidden="true"><g fill="none" stroke="#8a7a52" stroke-width="1.4" stroke-linecap="round">
@@ -137,6 +135,19 @@
     const w = t.split(' '); const k = Math.max(1, Math.floor(w.length / 2));
     return [w.slice(0, k).join(' '), w.slice(k).join(' ')];
   }
+  // one continuous vine per side: whole tiles stacked (and stretched a touch) to fit the page height exactly,
+  // so the stem always meets the corner pieces and never breaks at a seam
+  function fillStrips() {
+    page.querySelectorAll('.vstrip').forEach(el => {
+      const w = el.clientWidth, h = el.clientHeight;
+      if (!w || h < 100) { el.innerHTML = ''; return; }
+      const H = h * TW / w, n = Math.max(1, Math.round(H / TH)), k = H / (n * TH);
+      let copies = '';
+      for (let i = 0; i < n; i++) copies += `<g transform="translate(0 ${i * TH})">${tileInner}</g>`;
+      el.innerHTML = `<svg viewBox="0 0 ${TW} ${H.toFixed(1)}" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><g transform="scale(1 ${k.toFixed(4)})">${copies}</g></svg>`;
+    });
+  }
+  window.addEventListener('resize', () => { if (!reader.hidden) fillStrips(); });
   function openStory(id, fromEl) {
     const s = (window.STORIES || {})[id]; if (!s) return;
     lastBook = fromEl || null; tip.hidden = true;
@@ -155,6 +166,8 @@
       <button class="back" type="button">Back to the shelf</button>`;
     page.innerHTML = html;
     reader.hidden = false;
+    fillStrips();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!reader.hidden) fillStrips(); });
     reader.querySelector('.reader-scroll').scrollTop = 0;
     requestAnimationFrame(() => reader.classList.add('open'));
     page.querySelector('.close').addEventListener('click', closeStory);

@@ -281,9 +281,10 @@ body {
 .corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
 .corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
 .vstrip { position: absolute; top: 246px; bottom: 246px; width: 80px; pointer-events: none;
-  background-size: 80px auto; background-repeat: no-repeat round; }
+  overflow: visible; }
+.vstrip svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .vstrip.l { left: 6px; }
-.vstrip.r { right: 6px; transform: scaleX(-1); background-position-y: 0; }
+.vstrip.r { right: 6px; transform: scaleX(-1); }
 .page header { text-align: center; margin-bottom: 26px; }
 .page .emblem { display: flex; justify-content: center; margin-bottom: 6px; }
 .page h1 { margin: 0; font-family: "IM Fell English", Georgia, serif; font-weight: 400; color: #2e2014; line-height: 1; }
@@ -324,7 +325,7 @@ q.b { color: #9a5a3c; }
   .sec, .sec.rev { grid-template-columns: 1fr; gap: 14px; }
   .sec.rev .txt { order: 0; }
   .corner { width: 210px; height: 168px; }
-  .vstrip { width: 56px; background-size: 56px auto; top: 174px; bottom: 174px; }
+  .vstrip { width: 56px; top: 174px; bottom: 174px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
