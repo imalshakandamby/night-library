@@ -71,17 +71,30 @@
       <circle cx="11" cy="-22" r="1.5" fill="#2f2018"/><circle cx="11.4" cy="-22.5" r=".45" fill="#fff"/>
       <ellipse cx="-4" cy="-1.5" rx="4" ry="2" fill="#b9b1a8" ${ol(1)}/><ellipse cx="6" cy="-1.5" rx="3.5" ry="2" fill="#b9b1a8" ${ol(1)}/>`,
     kitten: () => `
-      <path d="M-10 -4 C-26 -4 -28 -24 -18 -28 C-12 -30 -12 -22 -16 -22" fill="none" stroke="#1f1a20" stroke-width="5" stroke-linecap="round"/>
-      <ellipse cx="0" cy="-14" rx="12.5" ry="13.5" fill="#2a2328" ${ol(1)}/>
-      <path d="M-3 -38 L-4 -52 L5 -42 Z M8 -42 L15 -52 L15 -38 Z" fill="#2a2328" ${ol(1)}/>
-      <path d="M-2 -40 L-2.5 -48 L3 -42 Z M10 -42 L14 -48 L14 -40 Z" fill="#c98a96"/>
-      <circle cx="5.5" cy="-32" r="10.5" fill="#2a2328" ${ol(1)}/>
-      <circle cx="1.5" cy="-33" r="2.8" fill="#e8c25a"/><circle cx="10" cy="-33" r="2.8" fill="#e8c25a"/>
-      <ellipse cx="1.7" cy="-33" rx="1" ry="2.2" fill="#120d10"/><ellipse cx="10.2" cy="-33" rx="1" ry="2.2" fill="#120d10"/>
-      <circle cx="1" cy="-34" r=".7" fill="#fff"/><circle cx="9.5" cy="-34" r=".7" fill="#fff"/>
-      <path d="M5 -29 l1.5 0 l-.75 1 Z" fill="#d98f96"/>
-      <path d="M-4 -29 l-7 -1 M-4 -27.5 l-7 1 M15 -29 l7 -1 M15 -27.5 l7 1" stroke="#d8d0c4" stroke-width=".6"/>
-      <ellipse cx="-4" cy="-1.5" rx="4" ry="2.2" fill="#2a2328"/><ellipse cx="5" cy="-1.5" rx="4" ry="2.2" fill="#2a2328"/>`,
+      <path d="M-13 -3 C-34 -2 -38 -26 -26 -31 C-19 -34 -17 -25 -23 -23" fill="none" stroke="#1f1a20" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-13 -3 C-34 -2 -38 -26 -26 -31 C-19 -34 -17 -25 -23 -23" fill="none" stroke="#4a3f4c" stroke-width="1.6" stroke-linecap="round" opacity=".5" transform="translate(-1.5 -1)"/>
+      <path d="M-17 0 C-22 -8 -21 -26 -9 -32 C-1 -36 14 -35 19 -26 C24 -16 22 -6 17 0 Z" fill="#2a2328" ${ol(1)}/>
+      <path d="M-16 -4 C-18 -14 -15 -24 -8 -29" fill="none" stroke="#d9935a" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M-14 -6 C-6 -2 8 -2 14 -6 C16 -13 14 -21 8 -25 C-1 -22 -10 -16 -14 -6 Z" fill="#332b36" opacity=".55"/>
+      <ellipse cx="-9" cy="-4" rx="8" ry="5.5" fill="#2a2328" ${ol(1)}/>
+      <path d="M3 -22 C2 -12 3 -6 5 -1 L14 -1 C16 -5 15 -12 12 -22 Z" fill="#2a2328" ${ol(1)}/>
+      <ellipse cx="9" cy="-2" rx="6.6" ry="3.2" fill="#2a2328" ${ol(1)}/>
+      <path d="M6 -3 l0 2.4 M9 -3.4 l0 2.8 M12 -3 l0 2.4" stroke="#5a505e" stroke-width=".5"/>
+      <path d="M-11 -40 L-13 -56 L-1 -48 Z" fill="#2a2328" ${ol(1)}/>
+      <path d="M-10 -43 L-11.2 -52 L-4 -47 Z" fill="#c98a96"/>
+      <path d="M13 -48 L24 -56 L24 -40 Z" fill="#2a2328" ${ol(1)}/>
+      <path d="M16 -46 L22 -52 L22 -43 Z" fill="#c98a96"/>
+      <path d="M5 -50 C20 -50 25 -43 24 -35 C26 -33 25 -30 22 -30 C19 -24 12 -22 5 -22 C-2 -22 -9 -24 -12 -30 C-15 -30 -16 -33 -13 -35 C-14 -43 -9 -50 5 -50 Z" fill="#2a2328" ${ol(1)}/>
+      <path d="M-12 -37 C-13 -43 -9 -48 -3 -49" fill="none" stroke="#d9935a" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M-4 -49 Q5 -52 14 -49" fill="none" stroke="#5a505e" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="-2.2" cy="-38.5" rx="5.3" ry="6" fill="#e8c25a" stroke="#120d10" stroke-width=".9"/>
+      <ellipse cx="12.2" cy="-38.5" rx="5.3" ry="6" fill="#e8c25a" stroke="#120d10" stroke-width=".9"/>
+      <ellipse cx="-1.7" cy="-38.5" rx="1.9" ry="4.6" fill="#120d10"/><ellipse cx="12.7" cy="-38.5" rx="1.9" ry="4.6" fill="#120d10"/>
+      <circle cx="-3.4" cy="-40.6" r="1.3" fill="#fff"/><circle cx="11" cy="-40.6" r="1.3" fill="#fff"/>
+      <path d="M4 -33.5 l3 0 l-1.5 2 Z" fill="#d98f96" stroke="#1a1218" stroke-width=".4"/>
+      <path d="M5.5 -31.5 L5.5 -30 M5.5 -30 Q3 -28.5 1.5 -29.5 M5.5 -30 Q8 -28.5 9.5 -29.5" fill="none" stroke="#1a1218" stroke-width=".7" stroke-linecap="round"/>
+      <path d="M-5 -33 l-12 -2 M-5 -31.5 l-12 2 M15 -33 l12 -2 M15 -31.5 l12 2" stroke="#d8d0c4" stroke-width=".6"/>
+      <ellipse cx="-8" cy="-31" rx="3" ry="1.8" fill="#c98a96" opacity=".25"/><ellipse cx="18" cy="-31" rx="3" ry="1.8" fill="#c98a96" opacity=".25"/>`,
     frog: () => `
       <ellipse cx="-11" cy="-4" rx="8" ry="4.5" fill="#6f9450" ${ol()}/>
       <ellipse cx="0" cy="-12" rx="15" ry="12" fill="#7fa35a" ${ol()}/>
