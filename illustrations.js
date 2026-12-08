@@ -366,7 +366,7 @@
     g += `<path d="M0 156 Q80 134 160 150 Q240 134 320 152 L320 220 L0 220 Z" fill="${P.mid}"/>`;
     if (p === 'forest') {
       g += treeLine(164, dark(P.trees, .15), true, 7);
-      [[22, 9], [96, 7], [214, 8], [300, 10]].forEach(([x, w]) => { g += `<path d="M${x - w / 2} 176 C${x - w / 2 + 1} 140 ${x - w / 2} 110 ${x - w / 3} 84 L${x + w / 3} 84 C${x + w / 2} 110 ${x + w / 2 - 1} 140 ${x + w / 2} 176 Z" fill="${dark(P.trees, night ? .1 : .32)}" opacity=".5"/><path d="M${x - w / 4} 176 C${x - w / 4} 140 ${x - w / 4} 110 ${x - w / 6} 84" fill="none" stroke="${light(P.trees, .25)}" stroke-width="1.2" opacity=".25"/>`; });
+      [[22, 9], [96, 7], [214, 8], [300, 10]].forEach(([x, w]) => { g += `<path d="M${x - w / 2} 176 C${x - w / 2 + 1} 140 ${x - w / 2} 110 ${x - w / 3} 84 L${x + w / 3} 84 C${x + w / 2} 110 ${x + w / 2 - 1} 140 ${x + w / 2} 176 Z" fill="${dark(P.trees, night ? .1 : .32)}" opacity=".26" filter="url(#bl2_ID)"/><path d="M${x - w / 4} 176 C${x - w / 4} 140 ${x - w / 4} 110 ${x - w / 6} 84" fill="none" stroke="${light(P.trees, .25)}" stroke-width="1.2" opacity=".12"/>`; });
     }
     g += `<path d="M0 174 Q90 160 170 170 Q250 158 320 170 L320 220 L0 220 Z" fill="url(#front_ID)"/>`;
     g += `<defs><linearGradient id="front_ID" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light(P.front, .12)}"/><stop offset="1" stop-color="${dark(P.front, .2)}"/></linearGradient></defs>`;
